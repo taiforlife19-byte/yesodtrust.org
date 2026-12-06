@@ -205,11 +205,11 @@
     (s.marks || []).forEach(function (m, i) {
       var li = document.createElement("li");
       li.style.setProperty("--i", String(i));
-      var num = document.createElement("span");
-      num.className = "sign-num";
-      num.textContent = String(i + 1);
-      li.appendChild(num);
-      li.appendChild(document.createTextNode(m.note));
+      var q = document.createElement("span");
+      q.className = "sign-quote";
+      q.textContent = "“" + m.text + "”:";
+      li.appendChild(q);
+      li.appendChild(document.createTextNode(" " + m.note));
       notesEl.appendChild(li);
     });
     if (s.marks && s.marks.length) notesWrap.classList.add("is-open");

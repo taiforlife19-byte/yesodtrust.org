@@ -40,7 +40,7 @@
       '<p class="demo-verdict">' +
       (correct ? "Right. This is a scam." : "Not quite. This one is a scam.") +
       "</p>" +
-      "<p>It rushes you (1) and sends you to a web address that isn’t your bank’s (2). " +
+      "<p>It rushes you and sends you to a web address that isn’t your bank’s. " +
       "A real bank can wait while you call the number on your card.</p>" +
       '<p><a class="demo-next" href="game.html">Practice with all 12 examples <span aria-hidden="true">→</span></a></p>';
   }
