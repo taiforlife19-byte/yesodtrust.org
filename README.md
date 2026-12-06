@@ -13,7 +13,6 @@ A small, static educational website that helps older adults recognize modern sca
 | `contact.html` | Contact details and privacy note |
 | `js/scenarios.js` | **All game scenarios.** Edit this file to change, add, or remove scenarios. |
 | `js/game.js` | Game logic (you shouldn't need to edit this) |
-| `js/story.js` | Home page scroll story: the scam text that plays out as you scroll, and the three headlines over it |
 | `js/demo.js` | Home page "Try one yourself" example |
 | `css/styles.css` | Colors, fonts, and layout. Brand colors are at the top. |
 | `images/` | Logo (`logo.png`) and browser-tab icon (`favicon.png`) |

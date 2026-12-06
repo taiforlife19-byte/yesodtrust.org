@@ -41,10 +41,20 @@
   </header>
 
   <main id="main">
-    <section class="story" id="story" aria-label="How a scam text works, step by step">
-      <div class="story-stage">
-        <div class="story-scene" aria-hidden="true">
-          <div class="scene-phone">
+    <section class="story" id="story" aria-labelledby="hero-heading">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="container story-grid">
+        <div class="panel">
+          <h1 id="hero-heading">Learn to spot today’s scams, including fake voices made with AI.</h1>
+          <p class="sub">Free, plain-language tools from students, helping older adults spot modern scams and check before they act.</p>
+          <div class="cta">
+            <a class="pill" href="game.html">Play “Scam or Safe?”</a>
+            <a class="pill pill-quiet" href="about.html">About us</a>
+          </div>
+          <p class="panel-help">Think you’ve been scammed? Call the AARP Fraud Watch Helpline, free: <a href="tel:+18779083360">877-908-3360</a>, or <a href="#if-scammed">see what to do right now</a>.</p>
+        </div>
+        <figure class="story-phone">
+          <div class="scene-phone" aria-hidden="true">
             <p class="scene-top"><span class="scene-contact">(646) 555-0182</span><span class="scene-channel">Text message</span></p>
             <div class="scene-screen scene-msg">
               <div class="scene-typing"><span></span><span></span><span></span></div>
@@ -55,80 +65,9 @@
               </ul>
               <p class="scene-stamp">Scam</p>
             </div>
-            <div class="scene-screen scene-call">
-              <div class="scene-card">
-                <span class="scene-card-bank">Riverside Community Bank</span>
-                <span class="scene-card-strip"></span>
-                <span class="scene-card-num">Call the number on the back of this card</span>
-              </div>
-              <p class="scene-calling">Calling</p>
-              <p class="scene-callee">Your bank</p>
-              <p class="scene-callfrom">Number from the back of your card</p>
-              <span class="scene-callbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
-            </div>
           </div>
-        </div>
-        <div class="grain" aria-hidden="true"></div>
-
-        <div class="story-panels">
-          <div class="panel is-first" data-panel>
-            <h1>Learn to spot today’s scams, including fake voices made with AI.</h1>
-            <p class="sub">Free, plain-language tools from students, helping older adults spot modern scams and check before they act.</p>
-            <div class="cta">
-              <a class="pill" href="game.html">Play “Scam or Safe?”</a>
-              <a class="pill pill-quiet" href="about.html">About us</a>
-            </div>
-            <p class="panel-help">Think you’ve been scammed? Call the AARP Fraud Watch Helpline, free: <a href="tel:+18779083360">877-908-3360</a>, or <a href="#if-scammed">see what to do right now</a>.</p>
-          </div>
-          <div class="panel" data-panel>
-            <h2>Scammers rush you.</h2>
-            <p class="sub">A deadline, a strange web address, a reason to act before you can think. Real banks and family can wait.</p>
-            <div class="cta"><a class="pill" href="#habits-heading">The five habits that help</a></div>
-          </div>
-          <div class="panel" data-panel>
-            <h2>Pause. Then call a number you trust.</h2>
-            <p class="sub">The number on your card, your bill, or in your own contacts. Never the one in the message.</p>
-            <div class="cta"><a class="pill" href="resources.html">Get help</a></div>
-          </div>
-        </div>
-
-        <a class="story-skip" href="#try-one">Skip the story</a>
-        <p class="story-hint" aria-hidden="true">Scroll to see how it plays out</p>
-      </div>
-    </section>
-    <i class="meter" id="meter" aria-hidden="true"></i>
-
-    <section class="section try-one" id="try-one" aria-labelledby="demo-heading">
-      <div class="container try-grid">
-        <div class="try-text">
-          <h2 id="demo-heading">Try one yourself</h2>
-          <p class="lead">A made-up text message, like the ones scammers send. Decide, then see the warning signs.</p>
-        </div>
-        <div class="demo">
-          <div class="phone">
-            <p class="phone-top"><span class="phone-contact">(646) 555-0182</span><span class="phone-channel">Text message</span></p>
-            <div class="message" data-kind="chat" id="demo-message">
-              <div class="message-main">
-                <div class="typing" aria-hidden="true"><span></span><span></span><span></span></div>
-                <p class="message-body">RIVERSIDE COMMUNITY BANK: We detected an unusual sign-in to your account. Your access will be <span class="sign" data-n="1" style="--i:0">locked in 30 minutes</span>. Verify your identity now at <span class="sign" data-n="2" style="--i:1">riverside-bank-secure.example</span></p>
-              </div>
-              <p class="stamp" aria-hidden="true">Scam</p>
-            </div>
-            <div class="sign-notes-wrap"><ol class="sign-notes" aria-hidden="true">
-              <li style="--i:0"><span class="sign-quote">“locked in 30 minutes”:</span> Rushes you</li>
-              <li style="--i:1"><span class="sign-quote">“riverside-bank-secure.example”:</span> Not the bank’s usual website</li>
-            </ol></div>
-          </div>
-          <div class="demo-ask">
-            <p class="sim-label">Made-up example for practice</p>
-            <p class="question" id="demo-question">Is this a scam, or is it safe?</p>
-            <div class="choices" role="group" aria-labelledby="demo-question">
-              <button type="button" class="btn choice" data-choice="scam" aria-pressed="false">Scam</button>
-              <button type="button" class="btn choice" data-choice="safe" aria-pressed="false">Safe</button>
-            </div>
-            <div class="demo-result" id="demo-result" role="status" aria-live="polite"></div>
-          </div>
-        </div>
+          <figcaption>A made-up scam text. The two highlighted parts give it away.<span class="visually-hidden"> It rushes you with a 30-minute deadline, and the web address is not your bank’s.</span></figcaption>
+        </figure>
       </div>
     </section>
 
@@ -165,6 +104,39 @@
         </div>
       </div>
     </section>
+    <section class="section try-one" id="try-one" aria-labelledby="demo-heading">
+      <div class="container try-grid">
+        <div class="try-text">
+          <h2 id="demo-heading">Try one yourself</h2>
+          <p class="lead">A made-up text message, like the ones scammers send. Decide, then see the warning signs.</p>
+        </div>
+        <div class="demo">
+          <div class="phone">
+            <p class="phone-top"><span class="phone-contact">(646) 555-0182</span><span class="phone-channel">Text message</span></p>
+            <div class="message" data-kind="chat" id="demo-message">
+              <div class="message-main">
+                <div class="typing" aria-hidden="true"><span></span><span></span><span></span></div>
+                <p class="message-body">RIVERSIDE COMMUNITY BANK: We detected an unusual sign-in to your account. Your access will be <span class="sign" data-n="1" style="--i:0">locked in 30 minutes</span>. Verify your identity now at <span class="sign" data-n="2" style="--i:1">riverside-bank-secure.example</span></p>
+              </div>
+              <p class="stamp" aria-hidden="true">Scam</p>
+            </div>
+            <div class="sign-notes-wrap"><ol class="sign-notes" aria-hidden="true">
+              <li style="--i:0"><span class="sign-quote">“locked in 30 minutes”:</span> Rushes you</li>
+              <li style="--i:1"><span class="sign-quote">“riverside-bank-secure.example”:</span> Not the bank’s usual website</li>
+            </ol></div>
+          </div>
+          <div class="demo-ask">
+            <p class="sim-label">Made-up example for practice</p>
+            <p class="question" id="demo-question">Is this a scam, or is it safe?</p>
+            <div class="choices" role="group" aria-labelledby="demo-question">
+              <button type="button" class="btn choice" data-choice="scam" aria-pressed="false">Scam</button>
+              <button type="button" class="btn choice" data-choice="safe" aria-pressed="false">Safe</button>
+            </div>
+            <div class="demo-result" id="demo-result" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -191,6 +163,5 @@
     </div>
   </footer>
   <script src="js/demo.js"></script>
-  <script src="js/story.js"></script>
 </body>
 </html>
