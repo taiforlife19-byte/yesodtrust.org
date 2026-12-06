@@ -10,6 +10,7 @@
   var total = scenarios.length;
   var index = 0;
   var score = 0;
+  var results = []; // true/false per answered example, kept in memory only
 
   function $(id) {
     return document.getElementById(id);
@@ -72,11 +73,15 @@
   }
 
   function updateProgress(answeredCount) {
-    progressText.textContent = "Scenario " + (index + 1) + " of " + total;
+    progressText.textContent = "Example " + (index + 1) + " of " + total;
     scoreText.textContent = "Correct so far: " + score;
     var steps = progressSteps.children;
     for (var i = 0; i < steps.length; i++) {
-      steps[i].className = i < answeredCount ? "done" : (i === index ? "current" : "");
+      if (i < answeredCount) {
+        steps[i].className = "done " + (results[i] ? "ok" : "miss");
+      } else {
+        steps[i].className = i === index ? "current" : "";
+      }
     }
   }
 
@@ -90,13 +95,23 @@
       ICON_PATHS[kind] + "</svg>";
     messageBox.setAttribute("data-kind", kind === "video" ? "voice" : kind);
     titleEl.textContent = s.title;
-    setText(setupEl, s.setup);
+    setupEl.innerHTML = "";
+    if (s.setup) {
+      var label = document.createElement("span");
+      label.className = "setup-label";
+      label.textContent = "The situation: ";
+      setupEl.appendChild(label);
+      setupEl.appendChild(document.createTextNode(s.setup));
+    }
+    setupEl.hidden = !s.setup;
     setText(fromEl, s.from);
     bodyEl.textContent = s.message;
 
     [btnScam, btnSafe].forEach(function (b) {
       b.disabled = false;
       b.setAttribute("aria-pressed", "false");
+      b.className = "btn choice";
+      b.textContent = b === btnScam ? "Scam" : "Safe";
     });
 
     hide(feedback);
@@ -108,10 +123,20 @@
     var s = scenarios[index];
     var correct = choice === s.answer;
     if (correct) score += 1;
+    results[index] = correct;
 
-    (choice === "scam" ? btnScam : btnSafe).setAttribute("aria-pressed", "true");
+    var picked = choice === "scam" ? btnScam : btnSafe;
+    var rightBtn = s.answer === "scam" ? btnScam : btnSafe;
+    picked.setAttribute("aria-pressed", "true");
     btnScam.disabled = true;
     btnSafe.disabled = true;
+    // Show the right answer clearly, and mark a wrong pick, with words as well as color
+    rightBtn.classList.add("is-answer");
+    rightBtn.textContent = "✓ " + rightBtn.textContent + " (right answer)";
+    if (!correct) {
+      picked.classList.add("is-wrong-pick");
+      picked.textContent = "✗ " + picked.textContent + " (your answer)";
+    }
 
     feedback.className = "feedback " + (correct ? "is-correct" : "is-incorrect");
     feedbackIcon.textContent = correct ? "✓" : "✗";
@@ -132,11 +157,48 @@
     tipEl.textContent = s.tip;
 
     var isLast = index === total - 1;
-    nextBtn.textContent = isLast ? "See your results" : "Next scenario";
+    nextBtn.textContent = isLast ? "See your results" : "Next example";
 
     updateProgress(index + 1);
     show(feedback);
-    feedbackTitle.focus();
+    feedbackTitle.focus({ preventScroll: true });
+    scrollToEl($("question-label"));
+  }
+
+  function scrollToEl(el) {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+  }
+
+  function renderReview() {
+    var list = $("review-list");
+    list.innerHTML = "";
+    var missed = 0;
+    scenarios.forEach(function (s, i) {
+      if (results[i]) return;
+      missed += 1;
+      var li = document.createElement("li");
+      var t = document.createElement("span");
+      t.className = "review-title";
+      t.textContent = s.title;
+      var a = document.createElement("span");
+      a.textContent = s.answer === "scam" ? "This was a scam." : "This one was safe.";
+      var d = document.createElement("details");
+      var sum = document.createElement("summary");
+      sum.textContent = "Why";
+      var p = document.createElement("p");
+      p.textContent = s.explanation;
+      var tip = document.createElement("p");
+      tip.textContent = "Tip: " + s.tip;
+      d.appendChild(sum);
+      d.appendChild(p);
+      d.appendChild(tip);
+      li.appendChild(t);
+      li.appendChild(a);
+      li.appendChild(d);
+      list.appendChild(li);
+    });
+    $("results-review").hidden = missed === 0;
   }
 
   function showResults() {
@@ -149,24 +211,28 @@
     if (score === total) {
       msg = "Excellent work. You spotted every one. Keep using these habits, and consider sharing this game with friends and family.";
     } else if (score >= Math.ceil(total * 0.7)) {
-      msg = "Well done. You recognized most of the warning signs. Look back at any you missed. They’re exactly the kind scammers rely on.";
+      msg = "Well done. You recognized most of the warning signs. The ones you missed are below. They’re exactly the kind scammers rely on.";
     } else {
       msg = "Thank you for practicing. These scams are designed to be convincing, and that’s why practice helps. Try again anytime. Each round makes the warning signs easier to spot.";
     }
     $("results-message").textContent = msg;
+    renderReview();
 
     show(resultsPanel);
-    $("results-heading").focus();
+    $("results-heading").focus({ preventScroll: true });
+    scrollToEl(resultsPanel);
   }
 
   function start() {
     index = 0;
     score = 0;
+    results = [];
     hide(startPanel);
     hide(resultsPanel);
     show(playPanel);
     renderScenario();
-    titleEl.focus();
+    titleEl.focus({ preventScroll: true });
+    scrollToEl(playPanel);
   }
 
   if (!total) return;
@@ -187,7 +253,8 @@
     } else {
       index += 1;
       renderScenario();
-      titleEl.focus();
+      titleEl.focus({ preventScroll: true });
+      scrollToEl(playPanel);
     }
   });
 })();
