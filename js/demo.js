@@ -23,17 +23,18 @@
       b.disabled = true;
       if (b.getAttribute("data-choice") === ANSWER) {
         b.classList.add("is-answer");
-        b.textContent = "✓ " + b.textContent + " (right answer)";
+        b.innerHTML = '<span aria-hidden="true">✓ </span>' + b.textContent + '<span class="visually-hidden"> (right answer)</span>';
       }
     }
     btn.setAttribute("aria-pressed", "true");
     if (!correct) {
       btn.classList.add("is-wrong-pick");
-      btn.textContent = "✗ " + btn.textContent + " (your answer)";
+      btn.innerHTML = '<span aria-hidden="true">✗ </span>' + btn.textContent + '<span class="visually-hidden"> (your answer)</span>';
     }
 
     box.classList.add("show-signs", "is-scam");
     demo.classList.add("is-answered");
+    demo.querySelector(".sign-notes-wrap").classList.add("is-open");
 
     result.innerHTML =
       '<p class="demo-verdict">' +

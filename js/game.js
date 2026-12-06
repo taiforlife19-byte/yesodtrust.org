@@ -27,6 +27,7 @@
   var messageBox = $("scenario-message-box");
   var stampEl = $("scenario-stamp");
   var notesEl = $("sign-notes");
+  var notesWrap = $("sign-notes-wrap");
 
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -145,7 +146,7 @@
     messageBox.classList.remove("show-signs", "is-scam", "is-safe");
     stampEl.textContent = "";
     notesEl.innerHTML = "";
-    notesEl.hidden = true;
+    notesWrap.classList.remove("is-open");
     arrive(messageBox);
 
     [btnScam, btnSafe].forEach(function (b) {
@@ -211,7 +212,7 @@
       li.appendChild(document.createTextNode(m.note));
       notesEl.appendChild(li);
     });
-    notesEl.hidden = !(s.marks && s.marks.length);
+    if (s.marks && s.marks.length) notesWrap.classList.add("is-open");
 
     var isLast = index === total - 1;
     nextBtn.textContent = isLast ? "See your results" : "Next example";
@@ -223,7 +224,7 @@
   }
 
   function scrollToEl(el) {
-    var top = el.getBoundingClientRect().top + window.pageYOffset - 24;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - 80;
     window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
   }
 
