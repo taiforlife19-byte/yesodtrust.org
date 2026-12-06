@@ -43,15 +43,42 @@
   <main id="main">
     <section class="hero">
       <div class="container hero-grid">
-        <h1 class="bar">Learn to spot today’s scams, including fake voices made with AI.</h1>
-        <div class="hero-body">
+        <div class="hero-text">
+          <h1 class="bar">Learn to spot today’s scams, including fake voices made with AI.</h1>
           <p class="lead">Free, plain-language tools from students, helping older adults spot modern scams and check before they act.</p>
           <div class="btn-row">
             <a class="btn" href="game.html">Play “Scam or Safe?”</a>
             <a class="btn btn-secondary" href="about.html">About us</a>
           </div>
-          <p class="hero-help">Think you’ve been scammed? Call the AARP Fraud Watch Helpline, free: <a class="phone" href="tel:+18779083360">877-908-3360</a>, or <a href="#if-scammed">see what to do right now</a>.</p>
+          <p class="hero-help">Think you’ve been scammed? Call the AARP Fraud Watch Helpline, free: <a class="help-phone" href="tel:+18779083360">877-908-3360</a>, or <a href="#if-scammed">see what to do right now</a>.</p>
         </div>
+
+        <section class="demo" aria-labelledby="demo-heading">
+          <h2 id="demo-heading" class="demo-heading">Try one now</h2>
+          <div class="phone">
+            <p class="phone-top"><span class="phone-contact">(646) 555-0182</span><span class="phone-channel">Text message</span></p>
+            <div class="message arrive" data-kind="chat" id="demo-message">
+              <div class="message-main">
+                <div class="typing" aria-hidden="true"><span></span><span></span><span></span></div>
+                <p class="message-body">RIVERSIDE COMMUNITY BANK: We detected an unusual sign-in to your account. Your access will be <span class="sign" data-n="1" style="--i:0">locked in 30 minutes</span>. Verify your identity now at <span class="sign" data-n="2" style="--i:1">riverside-bank-secure.example</span></p>
+              </div>
+              <p class="stamp" aria-hidden="true">Scam</p>
+            </div>
+            <ol class="sign-notes" aria-hidden="true">
+              <li style="--i:0"><span class="sign-num">1</span>Rushes you</li>
+              <li style="--i:1"><span class="sign-num">2</span>Not the bank’s usual website</li>
+            </ol>
+          </div>
+          <div class="demo-ask">
+            <p class="sim-label">Made-up example for practice</p>
+            <p class="question" id="demo-question">Is this a scam, or is it safe?</p>
+            <div class="choices" role="group" aria-labelledby="demo-question">
+              <button type="button" class="btn choice" data-choice="scam" aria-pressed="false">Scam</button>
+              <button type="button" class="btn choice" data-choice="safe" aria-pressed="false">Safe</button>
+            </div>
+            <div class="demo-result" id="demo-result" role="status" aria-live="polite"></div>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -113,5 +140,6 @@
       </div>
     </div>
   </footer>
+  <script src="js/demo.js"></script>
 </body>
 </html>

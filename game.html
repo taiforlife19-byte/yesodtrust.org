@@ -92,8 +92,13 @@
 
               <div class="message" id="scenario-message-box">
                 <p class="message-from" id="scenario-from"></p>
-                <p class="message-body" id="scenario-message"></p>
+                <div class="message-main">
+                  <div class="typing" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <p class="message-body" id="scenario-message"></p>
+                </div>
+                <p class="stamp" id="scenario-stamp" aria-hidden="true"></p>
               </div>
+              <ol class="sign-notes" id="sign-notes" aria-hidden="true" hidden></ol>
 
               <p class="question" id="question-label">Is this a scam, or is it safe?</p>
               <div class="choices" role="group" aria-labelledby="question-label">
@@ -120,7 +125,10 @@
           <!-- Results screen -->
           <div id="game-results" class="results" hidden>
             <h2 id="results-heading" tabindex="-1">Your results</h2>
-            <div class="score-ring" aria-hidden="true"><span class="score-num" id="results-num"></span><span class="score-of" id="results-of"></span></div>
+            <div class="score-ring" aria-hidden="true">
+              <svg viewBox="0 0 120 120" focusable="false"><circle class="ring-track" cx="60" cy="60" r="54"/><circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="54" pathLength="100"/></svg>
+              <span class="score-num" id="results-num"></span><span class="score-of" id="results-of"></span>
+            </div>
             <p class="visually-hidden" id="results-score"></p>
             <p id="results-message"></p>
             <div class="review" id="results-review" hidden>

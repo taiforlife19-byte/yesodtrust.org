@@ -20,6 +20,9 @@
     explanation One or two sentences explaining the answer
     signs       Bullet points: warning signs (scam) or reassuring signs (safe)
     tip         One practical habit to remember
+    marks       Phrases to highlight in the message after answering (optional).
+                Each "text" must be copied exactly from the message; "note" is
+                a few words explaining it. Shown in red for scams, green for safe.
 */
 
 window.YESOD_SCENARIOS = [
@@ -30,6 +33,10 @@ window.YESOD_SCENARIOS = [
     message:
       "RIVERSIDE COMMUNITY BANK: We detected an unusual sign-in to your account. Your access will be locked in 30 minutes. Verify your identity now at riverside-bank-secure.example",
     answer: "scam",
+    marks: [
+      { text: "locked in 30 minutes", note: "Rushes you" },
+      { text: "riverside-bank-secure.example", note: "Not the bank’s usual website" }
+    ],
     explanation:
       "It uses fear and a short deadline to push you to a website where you would be asked to type your banking details.",
     signs: [
@@ -48,6 +55,10 @@ window.YESOD_SCENARIOS = [
     message:
       "Maple Street Pharmacy: A prescription for you is ready for pickup at our Oak Avenue location. Reply STOP to end reminders.",
     answer: "safe",
+    marks: [
+      { text: "ready for pickup", note: "Matches the refill you asked for" },
+      { text: "Reply STOP to end reminders.", note: "No link, no payment, no questions" }
+    ],
     explanation:
       "It matches something you actually did, and it doesn’t ask you to click anything, pay anything, or share any information.",
     signs: [
@@ -66,6 +77,11 @@ window.YESOD_SCENARIOS = [
     message:
       "“Grandma, it’s me. I’m in trouble. I was in a car accident and the police are holding me. I need $3,000 for bail right away. Please don’t tell Mom and Dad, they’ll be so angry. A lawyer will call you to explain how to send the money.”",
     answer: "scam",
+    marks: [
+      { text: "I need $3,000 for bail right away", note: "Money, right now" },
+      { text: "Please don’t tell Mom and Dad", note: "Asks you to keep it secret" },
+      { text: "A lawyer will call you", note: "A second person to collect the money" }
+    ],
     explanation:
       "The voice may sound real, but with artificial intelligence (AI), scammers can copy a person’s voice from a short video or voicemail posted online.",
     signs: [
@@ -85,6 +101,10 @@ window.YESOD_SCENARIOS = [
     message:
       "Hello,\n\nThis is a friendly reminder that 3 items you borrowed are due this Friday. You can renew them at the front desk, by calling your branch, or by signing in to your library account the way you usually do.\n\nThank you,\nElmwood Public Library",
     answer: "safe",
+    marks: [
+      { text: "3 items you borrowed", note: "Details you know are true" },
+      { text: "signing in to your library account the way you usually do", note: "Points you to your usual sign-in" }
+    ],
     explanation:
       "It matches something you know is true, and it lets you choose how to respond, including in person or by phone.",
     signs: [
@@ -103,6 +123,11 @@ window.YESOD_SCENARIOS = [
     message:
       "PARCEL NOTICE: Your package could not be delivered due to an incomplete address. A $1.99 redelivery fee is required. Update your details within 24 hours: parcel-redeliver.example",
     answer: "scam",
+    marks: [
+      { text: "A $1.99 redelivery fee is required", note: "A small fee to get your card number" },
+      { text: "within 24 hours", note: "A deadline" },
+      { text: "parcel-redeliver.example", note: "A link asking for your details" }
+    ],
     explanation:
       "The small fee is a trick to get your card number, which scammers can then use for much larger charges.",
     signs: [
@@ -121,6 +146,11 @@ window.YESOD_SCENARIOS = [
     message:
       "WARNING! YOUR COMPUTER IS INFECTED WITH 5 VIRUSES.\nYour personal files and bank information are at risk.\nDo NOT turn off your computer.\nCall Certified Support immediately: 1-800-555-0164",
     answer: "scam",
+    marks: [
+      { text: "YOUR COMPUTER IS INFECTED WITH 5 VIRUSES", note: "Meant to frighten you" },
+      { text: "Do NOT turn off your computer", note: "Real warnings never say this" },
+      { text: "Call Certified Support immediately", note: "Real warnings don’t give a number to call" }
+    ],
     explanation:
       "Real security warnings don’t ask you to call a phone number. The people on the other end may try to take control of your computer or charge you for fake repairs.",
     signs: [
@@ -138,6 +168,10 @@ window.YESOD_SCENARIOS = [
     from: "From: Rachel (saved contact)",
     message: "Running about 10 minutes late for dinner. Save me a seat! See you soon ❤️",
     answer: "safe",
+    marks: [
+      { text: "Running about 10 minutes late for dinner", note: "Fits plans you already made" },
+      { text: "See you soon", note: "Asks for nothing" }
+    ],
     explanation:
       "It comes from a contact you’ve saved and talked with before, it fits your plans, and it doesn’t ask you to do anything risky.",
     signs: [
@@ -155,6 +189,11 @@ window.YESOD_SCENARIOS = [
     message:
       "“This is Bright Valley Power. Your account is past due and a crew is on the way to disconnect your service within the hour. To stop the shut-off, you must pay $480 today using gift cards from a nearby store. Stay on the line and read me the numbers on the back.”",
     answer: "scam",
+    marks: [
+      { text: "within the hour", note: "A very short deadline" },
+      { text: "using gift cards", note: "Gift cards mean scam" },
+      { text: "Stay on the line", note: "Keeps you from checking" }
+    ],
     explanation:
       "Utility companies do not demand payment in gift cards, and caller ID names can be faked.",
     signs: [
@@ -173,6 +212,10 @@ window.YESOD_SCENARIOS = [
     message:
       "“Hi, this is Lakeside Family Medicine calling to remind you of your appointment this Thursday at 10 a.m. If you need to reschedule, please call the office at the number on your appointment card. Thank you!”",
     answer: "safe",
+    marks: [
+      { text: "this Thursday at 10 a.m.", note: "Matches your booking" },
+      { text: "the number on your appointment card", note: "A number you already have" }
+    ],
     explanation:
       "It matches an appointment you made and points you to a number you already have, rather than asking for personal information.",
     signs: [
@@ -191,6 +234,11 @@ window.YESOD_SCENARIOS = [
     message:
       "I hate to ask, you’re the only one I can trust. I’m working overseas and my bank account is frozen. Could you buy $500 in gift cards and send me photos of the codes? I’ll pay you back as soon as I’m home. Please don’t mention this to anyone, they wouldn’t understand.",
     answer: "scam",
+    marks: [
+      { text: "you’re the only one I can trust", note: "Builds trust first" },
+      { text: "buy $500 in gift cards", note: "Gift cards mean scam" },
+      { text: "Please don’t mention this to anyone", note: "Asks you to keep it secret" }
+    ],
     explanation:
       "Building a friendship online and then asking for money is a common pattern, and it can go on for weeks before the request comes.",
     signs: [
@@ -209,6 +257,10 @@ window.YESOD_SCENARIOS = [
     message:
       "“I’m sharing my personal secret with you today. This new platform turns $250 into $5,000 in just one month, completely guaranteed. Spots are almost gone. Click below to sign up before it closes tonight.”",
     answer: "scam",
+    marks: [
+      { text: "completely guaranteed", note: "No investment is guaranteed" },
+      { text: "before it closes tonight", note: "Pressure to act now" }
+    ],
     explanation:
       "AI tools can create fake videos (often called “deepfakes”) that make a real public figure appear to say things they never said.",
     signs: [
@@ -228,6 +280,10 @@ window.YESOD_SCENARIOS = [
     message:
       "“Thank you for calling Riverside Community Bank. I can see the charge you mentioned. I’ve placed a temporary hold on your card while we look into it. Did you make this purchase yourself? We’ll mail you a new card within 7–10 days.”",
     answer: "safe",
+    marks: [
+      { text: "I’ve placed a temporary hold on your card", note: "Protecting your account" },
+      { text: "Did you make this purchase yourself?", note: "No PIN, password or code asked for" }
+    ],
     explanation:
       "You started the call using a number you trust, and the representative is helping without asking for your PIN, password, or a verification code.",
     signs: [

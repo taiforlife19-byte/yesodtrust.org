@@ -44,6 +44,10 @@
   --wide: 70rem;
   --radius: 12px;
   --shadow: 0 1px 2px rgba(23, 45, 75, 0.06), 0 8px 24px -12px rgba(23, 45, 75, 0.18);
+  --shadow-lift: 0 2px 4px rgba(23, 45, 75, 0.06), 0 24px 48px -20px rgba(23, 45, 75, 0.35);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --mark-scam: #f7d4cc;
+  --mark-safe: #cfe8d7;
 }
 
 *,
@@ -283,22 +287,104 @@ a:hover {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 2rem 4rem;
-  align-items: end;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 26rem);
+  gap: 2.5rem 5rem;
+  align-items: center;
 }
 
 .hero h1 {
-  font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   text-wrap: balance;
   margin-bottom: 0;
 }
 
-.hero-body .lead {
-  margin-bottom: 0;
+.hero-text .lead {
+  margin: 1.75rem 0 0;
+  font-size: 1.25rem;
+}
+
+/* ---------- Home: "Try one now" demo ---------- */
+
+.demo {
+  position: relative;
+}
+
+.demo-heading {
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 0.75rem;
+}
+
+.phone {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 28px;
+  padding: 0.9rem 1.1rem 1.1rem;
+  box-shadow: var(--shadow-lift);
+}
+
+.phone-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0 -1.1rem 0.9rem;
+  padding: 0 1rem 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  line-height: 1.3;
+}
+
+.phone-contact {
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.phone-channel {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.phone .message {
+  margin: 0;
+}
+
+.demo-ask {
+  margin-top: 1.25rem;
+}
+
+.demo-ask .question {
+  margin-top: 0.75rem;
+}
+
+.demo-result:empty {
+  display: none;
+}
+
+.demo-result {
+  margin-top: 1.1rem;
+  animation: fade-up 0.4s var(--ease-out) both;
+}
+
+.demo-result p {
+  margin: 0 0 0.6rem;
+}
+
+.demo-verdict {
+  font-weight: 700;
+  color: var(--warn);
+  font-size: 1.1rem;
+}
+
+.demo-next {
+  font-weight: 700;
 }
 
 .hero-help {
+  text-wrap: pretty;
   margin: 1.75rem 0 0;
   padding-top: 1.25rem;
   border-top: 1px solid var(--rule);
@@ -309,7 +395,7 @@ a:hover {
   font-weight: 700;
 }
 
-.hero-help .phone {
+.hero-help .help-phone {
   color: var(--navy);
   white-space: nowrap;
   font-variant-numeric: lining-nums tabular-nums;
@@ -418,6 +504,7 @@ a:hover {
   border: 2px solid var(--navy);
   background: var(--navy);
   color: var(--paper);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.2s ease;
 }
 
 .btn:hover {
@@ -1072,6 +1159,7 @@ a:hover {
 }
 
 .progress-steps span {
+  transition: background-color 0.3s ease, border-color 0.3s ease;
   height: 0.5rem;
   border-radius: 999px;
   background: var(--rule);
@@ -1132,7 +1220,205 @@ a:hover {
 
 /* Message presentation varies by how it arrived */
 .message {
-  margin: 1.25rem 0;
+  position: relative;
+  margin: 1.5rem 0 1.25rem;
+}
+
+.message-main {
+  position: relative;
+}
+
+/* "Someone is typing" dots, shown briefly before a text arrives */
+.typing {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  gap: 0.3rem;
+  align-items: center;
+  background: #e4ebf3;
+  border-radius: 18px 18px 18px 4px;
+  padding: 0.85rem 1rem;
+}
+
+.typing span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: typing-dot 0.9s ease-in-out 1;
+}
+
+.typing span:nth-child(2) { animation-delay: 0.15s; }
+.typing span:nth-child(3) { animation-delay: 0.3s; }
+
+.message.arrive .message-body {
+  animation: fade-up 0.45s var(--ease-out) both;
+}
+
+.message.arrive[data-kind="chat"] .message-body {
+  animation-delay: 1s;
+}
+
+.message.arrive[data-kind="chat"] .typing {
+  display: inline-flex;
+  animation: typing-life 1.05s linear both;
+}
+
+/* Warning signs, highlighted in the message after an answer */
+.sign {
+  --mark: transparent;
+  border-radius: 4px;
+  padding: 0 0.08em;
+  margin: 0 -0.08em;
+  background-image: linear-gradient(var(--mark), var(--mark));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.6s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 180ms + 300ms);
+}
+
+.is-scam .sign { --mark: var(--mark-scam); }
+.is-safe .sign { --mark: var(--mark-safe); }
+
+.show-signs .sign {
+  background-size: 100% 100%;
+}
+
+.show-signs .sign::after {
+  content: attr(data-n);
+  display: inline-grid;
+  place-items: center;
+  width: 1.35em;
+  height: 1.35em;
+  margin-left: 0.25em;
+  border-radius: 50%;
+  font-size: 0.72em;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1;
+  vertical-align: 0.35em;
+  color: #fff;
+  background: var(--warn);
+  animation: fade-in 0.3s ease-out both;
+  animation-delay: calc(var(--i, 0) * 180ms + 600ms);
+}
+
+.is-safe .sign::after { background: var(--ok); }
+
+/* The verdict stamp */
+.stamp {
+  position: absolute;
+  top: -1.1rem;
+  right: 0.5rem;
+  z-index: 1;
+  margin: 0;
+  padding: 0.15rem 0.75rem;
+  font-family: var(--sans);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: var(--warn);
+  background: var(--paper);
+  border: 3px solid currentColor;
+  border-radius: 8px;
+  transform: rotate(-7deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stamp:empty { display: none; }
+
+/* Keep the "From" line clear of the stamp */
+.scenario .message-from { padding-right: 7.5rem; }
+
+/* Home demo: the stamp sits on the phone's top bar */
+.phone .stamp {
+  top: -3.6rem;
+  right: -0.25rem;
+}
+.is-safe .stamp { color: var(--ok); }
+
+.show-signs .stamp {
+  animation: stamp-in 0.5s var(--ease-out) both;
+}
+
+/* Short notes for each numbered sign */
+.sign-notes {
+  list-style: none;
+  padding: 0;
+  margin: 0.9rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.sign-notes li {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  background: var(--mark-scam);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem 0.3rem 0.35rem;
+  animation: fade-up 0.4s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 180ms + 650ms);
+}
+
+.sign-notes.is-safe li { background: var(--mark-safe); }
+
+.sign-num {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--warn);
+  font-variant-numeric: lining-nums;
+}
+
+.sign-notes.is-safe .sign-num { background: var(--ok); }
+
+/* Home demo: notes stay hidden until answered */
+.demo .sign-notes { display: none; }
+.demo.is-answered .sign-notes { display: flex; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes typing-dot {
+  0%, 60%, 100% { transform: none; opacity: 0.45; }
+  30% { transform: translateY(-3px); opacity: 1; }
+}
+
+@keyframes typing-life {
+  0%, 88% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@keyframes stamp-in {
+  0% { opacity: 0; transform: rotate(-7deg) scale(1.6); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: rotate(-7deg) scale(1); }
 }
 
 .message-from {
@@ -1181,7 +1467,7 @@ a:hover {
   padding: 0.9rem 1.1rem 1rem;
 }
 
-.message[data-kind="voice"]::before {
+.message[data-kind="voice"] .message-body::before {
   content: "Transcript";
   display: block;
   font-size: 0.85rem;
@@ -1200,7 +1486,6 @@ a:hover {
 .message[data-kind="popup"] {
   border: 2px solid var(--ink);
   border-radius: 6px;
-  overflow: hidden;
 }
 
 .message[data-kind="popup"]::before {
@@ -1208,6 +1493,11 @@ a:hover {
   display: block;
   height: 1.4rem;
   background: var(--ink);
+  border-radius: 3px 3px 0 0;
+}
+
+.message[data-kind="popup"] .message-body {
+  border-radius: 0 0 4px 4px;
 }
 
 .message[data-kind="popup"] .message-body {
@@ -1280,6 +1570,10 @@ a:hover {
   display: none;
 }
 
+.feedback:not([hidden]) {
+  animation: fade-up 0.4s var(--ease-out) 0.15s both;
+}
+
 .feedback.is-correct {
   background: var(--ok-bg);
   border-color: var(--ok);
@@ -1337,7 +1631,12 @@ a:hover {
 }
 
 .next-row {
-  margin-top: 1.25rem;
+  position: sticky;
+  bottom: 0;
+  background: inherit;
+  margin: 1.25rem -1.4rem -1.3rem;
+  padding: 0.85rem 1.4rem 1.3rem;
+  border-radius: 0 0 var(--radius) var(--radius);
 }
 
 a[href^="tel:"] {
@@ -1359,20 +1658,45 @@ a[href^="tel:"] {
 }
 
 .score-ring {
-  width: 10rem;
-  height: 10rem;
-  margin: 0.5rem auto 1.25rem;
-  border-radius: 50%;
-  border: 6px solid var(--soft-blue);
-  box-shadow: inset 0 0 0 6px var(--paper), inset 0 0 0 7px var(--rule);
+  position: relative;
+  width: 11rem;
+  height: 11rem;
+  margin: 0.75rem auto 1.25rem;
   display: grid;
   place-content: center;
   text-align: center;
 }
 
+.score-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-track {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 7;
+}
+
+.ring-fill {
+  --pct: 0;
+  fill: none;
+  stroke: var(--blue-text);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--pct));
+  transition: stroke-dashoffset 1s var(--ease-out);
+}
+
+.is-perfect .ring-fill { stroke: var(--ok); }
+
 .score-num {
   font-family: var(--serif);
-  font-size: 2.6rem;
+  font-size: 3rem;
   font-weight: 600;
   color: var(--navy);
   line-height: 1;
@@ -1424,7 +1748,23 @@ a[href^="tel:"] {
   min-height: 2.75rem;
   display: flex;
   align-items: center;
+  gap: 0.5rem;
+  list-style: none;
 }
+
+.review summary::-webkit-details-marker { display: none; }
+
+.review summary::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.review details[open] summary::before { transform: rotate(45deg); }
 
 .review details p {
   margin: 0.25rem 0 0;
@@ -1450,7 +1790,8 @@ a[href^="tel:"] {
 /* ---------- Responsive ---------- */
 
 @media (max-width: 52rem) {
-  .hero-grid,
+  .hero-grid { grid-template-columns: 1fr; }
+  .demo { max-width: 30rem; }
   .split,
   .help-panel,
   .footer-grid {
@@ -1478,18 +1819,21 @@ a[href^="tel:"] {
   .page-intro-compact { padding: 1.5rem 0 1.25rem; }
   .page-intro-compact + .section { padding-top: 1.5rem; }
   .next-row {
-    position: sticky;
-    bottom: 0;
-    background: inherit;
     margin: 1rem -1rem -1rem;
     padding: 0.75rem 1rem 1rem;
-    border-radius: 0 0 var(--radius) var(--radius);
   }
   .next-row .btn { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
+  .typing { display: none !important; }
+  .message.arrive .message-body,
+  .feedback:not([hidden]),
+  .demo-result,
+  .sign-notes li,
+  .show-signs .sign::after { animation: none !important; }
+  .show-signs .stamp { animation: fade-in 0.2s ease-out both !important; }
 }
 
 @media print {

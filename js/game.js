@@ -25,6 +25,42 @@
   var progressSteps = $("progress-steps");
   var channelIcon = $("scenario-channel-icon");
   var messageBox = $("scenario-message-box");
+  var stampEl = $("scenario-stamp");
+  var notesEl = $("sign-notes");
+
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Put the message text in, wrapping each "mark" phrase so it can be
+  // highlighted after the visitor answers.
+  function renderMessage(el, text, marks) {
+    el.innerHTML = "";
+    var found = [];
+    (marks || []).forEach(function (m, i) {
+      var at = text.indexOf(m.text);
+      if (at > -1) found.push({ at: at, end: at + m.text.length, n: i + 1 });
+    });
+    found.sort(function (a, b) { return a.at - b.at; });
+    var pos = 0;
+    found.forEach(function (f) {
+      if (f.at < pos) return; // overlapping phrase: skip
+      el.appendChild(document.createTextNode(text.slice(pos, f.at)));
+      var span = document.createElement("span");
+      span.className = "sign";
+      span.setAttribute("data-n", String(f.n));
+      span.style.setProperty("--i", String(f.n - 1));
+      span.textContent = text.slice(f.at, f.end);
+      el.appendChild(span);
+      pos = f.end;
+    });
+    el.appendChild(document.createTextNode(text.slice(pos)));
+  }
+
+  // Restart the gentle "message arrives" animation
+  function arrive(box) {
+    box.classList.remove("arrive");
+    void box.offsetWidth;
+    box.classList.add("arrive");
+  }
 
   // Simple line icons for each way a message can arrive
   var ICON_PATHS = {
@@ -105,7 +141,12 @@
     }
     setupEl.hidden = !s.setup;
     setText(fromEl, s.from);
-    bodyEl.textContent = s.message;
+    renderMessage(bodyEl, s.message, s.marks);
+    messageBox.classList.remove("show-signs", "is-scam", "is-safe");
+    stampEl.textContent = "";
+    notesEl.innerHTML = "";
+    notesEl.hidden = true;
+    arrive(messageBox);
 
     [btnScam, btnSafe].forEach(function (b) {
       b.disabled = false;
@@ -156,18 +197,60 @@
 
     tipEl.textContent = s.tip;
 
+    // Stamp the message and highlight the signs right in the text
+    stampEl.textContent = s.answer === "scam" ? "Scam" : "Safe";
+    messageBox.classList.add("show-signs", s.answer === "scam" ? "is-scam" : "is-safe");
+    notesEl.className = "sign-notes " + (s.answer === "scam" ? "is-scam" : "is-safe");
+    (s.marks || []).forEach(function (m, i) {
+      var li = document.createElement("li");
+      li.style.setProperty("--i", String(i));
+      var num = document.createElement("span");
+      num.className = "sign-num";
+      num.textContent = String(i + 1);
+      li.appendChild(num);
+      li.appendChild(document.createTextNode(m.note));
+      notesEl.appendChild(li);
+    });
+    notesEl.hidden = !(s.marks && s.marks.length);
+
     var isLast = index === total - 1;
     nextBtn.textContent = isLast ? "See your results" : "Next example";
 
     updateProgress(index + 1);
     show(feedback);
     feedbackTitle.focus({ preventScroll: true });
-    scrollToEl($("question-label"));
+    scrollToEl(messageBox);
   }
 
   function scrollToEl(el) {
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+    var top = el.getBoundingClientRect().top + window.pageYOffset - 24;
+    window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
+  }
+
+  // Draw the score ring and count up to the score
+  function drawScore() {
+    var ring = $("ring-fill");
+    var num = $("results-num");
+    var pct = total ? (score / total) * 100 : 0;
+    ring.style.setProperty("--pct", "0");
+    if (reduceMotion) {
+      ring.style.setProperty("--pct", String(pct));
+      num.textContent = String(score);
+      return;
+    }
+    num.textContent = "0";
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { ring.style.setProperty("--pct", String(pct)); });
+    });
+    var startT = null, dur = 900;
+    function step(t) {
+      if (startT === null) startT = t;
+      var k = Math.min(1, (t - startT) / dur);
+      var eased = 1 - Math.pow(1 - k, 3);
+      num.textContent = String(Math.round(eased * score));
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
   }
 
   function renderReview() {
@@ -205,6 +288,7 @@
     hide(playPanel);
     $("results-score").textContent = score + " of " + total + " correct";
     $("results-num").textContent = String(score);
+    resultsPanel.classList.toggle("is-perfect", score === total);
     $("results-of").textContent = "of " + total + " correct";
 
     var msg;
@@ -221,6 +305,7 @@
     show(resultsPanel);
     $("results-heading").focus({ preventScroll: true });
     scrollToEl(resultsPanel);
+    drawScore();
   }
 
   function start() {
