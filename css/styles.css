@@ -289,7 +289,8 @@ a:hover {
 }
 
 .hero h1 {
-  font-size: clamp(2.3rem, 5.6vw, 3.9rem);
+  font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+  text-wrap: balance;
   margin-bottom: 0;
 }
 

@@ -9,7 +9,7 @@ A small, static educational website that helps older adults recognize modern sca
 | `index.html` | Home page |
 | `about.html` | About Us |
 | `game.html` | The "Scam or Safe?" practice game |
-| `resources.html` | Trusted Sources: helplines, where to report, identity protection, and learning links (all real, official sources; re-check numbers and links every few months) |
+| `resources.html` | Get help: helplines, where to report, identity protection, and learning links (all real, official sources; re-check numbers and links every few months) |
 | `contact.html` | Contact details and privacy note |
 | `js/scenarios.js` | **All game scenarios.** Edit this file to change, add, or remove scenarios. |
 | `js/game.js` | Game logic (you shouldn't need to edit this) |
@@ -39,7 +39,7 @@ The site is designed for GitHub Pages: in the repository's **Settings → Pages*
 
 ## Decisions and assumptions
 
-- Logo cropped from a small (182×141) image supplied by the owner. Replace `images/logo.png` with a higher-resolution square version (at least 640×640, transparent outside the circle) when available.
+- Logo rebuilt at 640×640 from the small (182×141) original: the ring and lettering were redrawn sharp (lettering in the site's own Playfair Display and Montserrat), and the hands-and-family picture was enlarged and sharpened. If a larger original of the picture turns up, replace `images/logo.png` with it.
 - 12 scenarios (7 scams, 5 safe), fixed order, no difficulty levels, nothing saved between visits.
 - English only.
 - The fraud-reporting reference (ReportFraud.ftc.gov) assumes a U.S. audience.
