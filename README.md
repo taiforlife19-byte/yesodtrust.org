@@ -13,10 +13,12 @@ A small, static educational website that helps older adults recognize modern sca
 | `contact.html` | Contact details and privacy note |
 | `js/scenarios.js` | **All game scenarios.** Edit this file to change, add, or remove scenarios. |
 | `js/game.js` | Game logic (you shouldn't need to edit this) |
+| `js/story.js` | Home page scroll story: the scam text that plays out as you scroll, and the three headlines over it |
+| `js/demo.js` | Home page "Try one yourself" example |
 | `css/styles.css` | Colors, fonts, and layout. Brand colors are at the top. |
 | `images/` | Logo (`logo.png`) and browser-tab icon (`favicon.png`) |
 | `images/team/` | Founder photos for the About page (square, 480×480 JPG) |
-| `fonts/` | Self-hosted Playfair Display and Montserrat (SIL Open Font License) |
+| `fonts/` | Self-hosted Inter Tight (SIL Open Font License) |
 
 There is no build step, framework, database, analytics, or tracking. The site is plain HTML, CSS, and JavaScript. To preview it, open `index.html` in a browser.
 
@@ -39,7 +41,7 @@ The site is designed for GitHub Pages: in the repository's **Settings → Pages*
 
 ## Decisions and assumptions
 
-- Logo rebuilt at 640×640 from the small (182×141) original: the ring and lettering were redrawn sharp (lettering in the site's own Playfair Display and Montserrat), and the hands-and-family picture was enlarged and sharpened. If a larger original of the picture turns up, replace `images/logo.png` with it.
+- Logo rebuilt at 640×640 from the small (182×141) original: the ring and lettering were redrawn sharp (lettering set in Playfair Display and Montserrat, the site's fonts at the time), and the hands-and-family picture was enlarged and sharpened. If a larger original of the picture turns up, replace `images/logo.png` with it.
 - 12 scenarios (7 scams, 5 safe), fixed order, no difficulty levels, nothing saved between visits.
 - English only.
 - The fraud-reporting reference (ReportFraud.ftc.gov) assumes a U.S. audience.

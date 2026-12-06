@@ -14,6 +14,17 @@
   var buttons = demo.querySelectorAll(".choice");
   var ANSWER = "scam";
 
+  // Play the "message arrives" animation when the demo scrolls into view
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) {
+        box.classList.add("arrive");
+        io.disconnect();
+      }
+    }, { threshold: 0.5 });
+    io.observe(box);
+  }
+
   function choose(btn) {
     var choice = btn.getAttribute("data-choice");
     var correct = choice === ANSWER;
