@@ -1824,9 +1824,7 @@ a.source-phone {
 
 /* ==========================================================================
    Home: opening
-   Words on the left, a phone on the right showing a made-up scam text with
-   its warning signs marked. The phone plays its little scene once when the
-   page loads (about three seconds) and then stays put. Nothing here depends
+   Just the words, with the whole screen to themselves. Nothing here depends
    on scrolling.
    ========================================================================== */
 
@@ -1843,7 +1841,7 @@ a.source-phone {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(90% 75% at 72% 50%, rgba(113, 153, 194, 0.16) 0%, rgba(113, 153, 194, 0) 70%),
+    radial-gradient(60% 70% at 100% 0%, rgba(113, 153, 194, 0.13) 0%, rgba(113, 153, 194, 0) 70%),
     linear-gradient(to bottom, rgba(251, 248, 242, 0.7) 0%, rgba(251, 248, 242, 0) 30%);
 }
 
@@ -1860,183 +1858,13 @@ a.source-phone {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: 2.5rem clamp(2rem, 5vw, 5rem);
   /* the opening gets the whole screen below the header */
   min-height: calc(100svh - 5.9rem);
   padding-top: clamp(2rem, 5vh, 4rem);
   padding-bottom: clamp(4rem, 10vh, 7rem);
-}
-
-/* ---- The phone ---- */
-.story-phone {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.1rem;
-}
-
-.story-phone figcaption {
-  max-width: 24rem;
-  text-align: center;
-  font-size: 0.9rem;
-  line-height: 1.45;
-  color: var(--muted);
-}
-
-.scene-phone {
-  position: relative;
-  font-size: clamp(10px, 1.75vh, 17px);
-  width: 21em;
-  min-height: 31em;
-  border-radius: 3em;
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  box-shadow: 0 2px 4px rgba(23, 45, 75, 0.06), 0 40px 80px -36px rgba(23, 45, 75, 0.45);
-  padding: 1.4em 1.4em 1.8em;
-}
-
-.scene-top {
-  display: flex;
-  flex-direction: column;
-  margin: 0 -1.4em 1.2em;
-  padding: 0.6em 1.5em 1em;
-  border-bottom: 1px solid var(--rule);
-  line-height: 1.3;
-}
-
-.scene-contact {
-  font-size: 1.1em;
-  font-weight: 600;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-.scene-channel {
-  font-size: 0.9em;
-  color: var(--muted);
-}
-
-.scene-screen {
-  position: relative;
-}
-
-.scene-typing {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: inline-flex;
-  gap: 0.35em;
-  background: #e4ebf3;
-  border-radius: 1.2em 1.2em 1.2em 0.3em;
-  padding: 1em 1.1em;
-  opacity: 0;
-}
-
-.scene-typing span {
-  width: 0.55em;
-  height: 0.55em;
-  border-radius: 50%;
-  background: var(--muted);
-  opacity: 0.6;
-}
-
-.scene-bubble {
-  margin: 0;
-  font-size: 1.12em;
-  line-height: 1.55;
-  background: #e4ebf3;
-  border-radius: 1.2em 1.2em 1.2em 0.3em;
-  padding: 0.9em 1em;
-  overflow-wrap: anywhere;
-}
-
-.scene-sign {
-  border-radius: 0.25em;
-  padding: 0 0.08em;
-  margin: 0 -0.08em;
-  background-image: linear-gradient(var(--mark-scam), var(--mark-scam));
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-.scene-notes {
-  list-style: none;
-  padding: 0;
-  margin: 1em 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5em;
-}
-
-.scene-notes li {
-  margin: 0;
-  font-size: 0.98em;
-  line-height: 1.35;
-  background: var(--mark-scam);
-  border-radius: 0.7em;
-  padding: 0.55em 0.8em;
-}
-
-.scene-notes b {
-  display: block;
-  font-weight: 600;
-}
-
-.scene-stamp {
-  position: absolute;
-  top: -3.3em;
-  right: -0.2em;
-  margin: 0;
-  padding: 0.12em 0.6em;
-  font-size: 1.6em;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  line-height: 1.3;
-  color: var(--warn);
-  background: var(--paper);
-  border: 0.14em solid currentColor;
-  border-radius: 0.3em;
-  transform: rotate(-7deg);
-}
-
-/* Plays once on load: typing, the text arrives, the signs light up, the notes
-   appear, the stamp lands. Final state is the resting state above. */
-@media (prefers-reduced-motion: no-preference) {
-  .scene-typing { animation: scene-typing 1.1s var(--ease-soft) 0.2s both; }
-  .scene-bubble { animation: scene-rise 0.6s var(--ease-soft) 1.1s both; }
-  .scene-sign { animation: scene-mark 0.6s var(--ease-soft) both; }
-  .scene-sign:nth-of-type(1) { animation-delay: 1.9s; }
-  .scene-sign:nth-of-type(2) { animation-delay: 2.3s; }
-  .scene-notes li { animation: scene-rise 0.5s var(--ease-soft) both; }
-  .scene-notes li:nth-child(1) { animation-delay: 2.6s; }
-  .scene-notes li:nth-child(2) { animation-delay: 2.9s; }
-  .scene-stamp { animation: scene-stamp 0.45s var(--ease-soft) 3.4s both; }
-}
-
-@keyframes scene-typing {
-  0% { opacity: 0; }
-  20%, 75% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-@keyframes scene-rise {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes scene-mark {
-  from { background-size: 0% 100%; }
-  to { background-size: 100% 100%; }
-}
-
-@keyframes scene-stamp {
-  from { opacity: 0; transform: rotate(-7deg) scale(1.2); }
-  to { opacity: 1; transform: rotate(-7deg) scale(1); }
 }
 
 /* ---- The words ---- */
@@ -2203,7 +2031,6 @@ a.source-phone {
     padding-top: 2rem;
     padding-bottom: 4.5rem;
   }
-  .scene-phone { font-size: clamp(9.5px, 2.7vw, 12px); }
   .panel h1 {
     font-size: clamp(1.9rem, 8.4vw, 3rem);
     max-width: 16ch;
