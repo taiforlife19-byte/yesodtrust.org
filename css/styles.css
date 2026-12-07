@@ -1113,6 +1113,30 @@ a.btn:hover {
   margin-top: 0;
 }
 
+.division-quote {
+  margin: 1.75rem 0;
+  padding: 0;
+}
+
+.division-quote p {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  text-wrap: balance;
+}
+
+.division-quote footer {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.division-quote footer::before {
+  content: "— ";
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
