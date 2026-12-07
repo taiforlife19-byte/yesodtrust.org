@@ -43,6 +43,12 @@
   <main id="main">
     <section class="story" id="story" aria-labelledby="hero-heading">
       <div class="grain" aria-hidden="true"></div>
+      <div class="hero-photo" aria-hidden="true">
+        <div class="hero-photo-turn">
+          <img src="images/hero-hand.webp" alt="" width="692" height="870" decoding="async" fetchpriority="high">
+        </div>
+        <p class="hero-photo-note">Picture made with AI, for illustration</p>
+      </div>
       <div class="container story-grid">
         <div class="panel">
           <h1 id="hero-heading">Learn to spot today’s scams, including fake voices made with AI.</h1>
@@ -95,7 +101,7 @@
           <h2 id="demo-heading">Try one yourself</h2>
           <p class="lead">A made-up text message, like the ones scammers send. Decide, then see the warning signs.</p>
         </div>
-        <div class="demo">
+        <div class="demo" data-reveal-whole>
           <div class="phone">
             <p class="phone-top"><span class="phone-contact">(646) 555-0182</span><span class="phone-channel">Text message</span></p>
             <div class="message" data-kind="chat" id="demo-message">
@@ -148,5 +154,7 @@
     </div>
   </footer>
   <script src="js/demo.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/reveal.js"></script>
 </body>
 </html>

@@ -2041,6 +2041,113 @@ a.source-phone {
   .panel-help { margin-top: 1rem; padding-top: 0.75rem; font-size: 0.9rem; }
 }
 
+/* ==========================================================================
+   Home opening: the photo of the hand (turns toward the mouse, js/hero.js)
+   ========================================================================== */
+
+.hero-photo {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  width: min(40vw, calc((100svh - 6rem) * 0.86 * 0.795));
+  perspective: 1400px;
+  pointer-events: none;
+}
+
+.hero-photo-turn {
+  transform-origin: 85% 100%; /* turns at the wrist */
+  will-change: transform;
+}
+
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 30px 40px rgba(23, 45, 75, 0.16));
+}
+
+.hero-photo-note {
+  position: absolute;
+  left: 0;
+  bottom: 1rem;
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* keep the words clear of the photo */
+.story .panel {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 52rem) {
+  /* words first, then the photo, cut off by the bottom of the opening */
+  .story { display: flex; flex-direction: column; }
+  .hero-photo {
+    order: 2;
+    position: relative;
+    align-self: flex-end;
+    width: min(78vw, 22rem);
+    margin-top: -0.5rem;
+  }
+  .hero-photo-note { bottom: 0.75rem; max-width: 9rem; }
+  .story-grid { padding-bottom: 1rem; }
+}
+
+/* ==========================================================================
+   Scroll-in animations (js/reveal.js). Quick on purpose.
+   ========================================================================== */
+
+.reveal-ready .rv {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+.reveal-ready .rv.in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.45s var(--ease-soft), transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* headings: each word slides up from below its own line */
+.rv-words .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.rv-words .w > span {
+  display: inline-block;
+  transform: translate3d(0, 110%, 0);
+}
+
+.rv-words.in .w > span {
+  transform: none;
+  transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* reading-order paragraphs: words go from grey to full colour */
+[data-read] .rd {
+  color: var(--muted);
+  transition: color 0.3s var(--ease-soft);
+}
+
+[data-read].in .rd {
+  color: inherit;
+}
+
+@media print {
+  .reveal-ready .rv,
+  .rv-words .w > span {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 52rem) {
