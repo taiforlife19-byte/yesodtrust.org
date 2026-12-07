@@ -50,7 +50,7 @@
     var x = shown.x, y = shown.y;
     turn.style.transform =
       "translate3d(" + (x * 18).toFixed(2) + "px," + (y * 10).toFixed(2) + "px,0)" +
-      " rotateY(" + (x * 16).toFixed(2) + "deg)" +
+      " rotateY(" + (x * 13).toFixed(2) + "deg)" +
       " rotateX(" + (-y * 8).toFixed(2) + "deg)" +
       " rotateZ(" + (x * 2.5).toFixed(2) + "deg)";
 

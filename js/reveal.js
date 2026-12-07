@@ -22,7 +22,7 @@
   var main = document.getElementById("main");
   if (!main) return;
 
-  var SKIP = "[data-no-reveal], [data-reveal-whole] *, [data-read], .site-nav, .hero-photo-note";
+  var SKIP = "[data-no-reveal], [data-reveal-whole] *, [data-read], .site-nav";
   var HEADINGS = "h1, h2";
   var BLOCKS = "h3, p, li, .cta, .btn-row, .card, figure, table, dl, .note, [data-reveal-whole], .hero-photo img";
 

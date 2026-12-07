@@ -2048,9 +2048,10 @@ a.source-phone {
 .hero-photo {
   position: absolute;
   z-index: 1;
-  right: 0;
-  bottom: 0;
-  width: min(40vw, calc((100svh - 6rem) * 0.86 * 0.795));
+  /* runs past the corner so the cut edges never show when it tilts */
+  right: -4vw;
+  bottom: -3rem;
+  width: min(43vw, calc((100svh - 6rem) * 0.92 * 0.795));
   perspective: 1400px;
   pointer-events: none;
 }
@@ -2067,15 +2068,6 @@ a.source-phone {
   filter: drop-shadow(0 30px 40px rgba(23, 45, 75, 0.16));
 }
 
-.hero-photo-note {
-  position: absolute;
-  left: 0;
-  bottom: 1rem;
-  margin: 0;
-  font-size: 0.72rem;
-  color: var(--muted);
-}
-
 /* keep the words clear of the photo */
 .story .panel {
   position: relative;
@@ -2089,10 +2081,11 @@ a.source-phone {
     order: 2;
     position: relative;
     align-self: flex-end;
+    right: 0;
+    bottom: 0;
     width: min(78vw, 22rem);
     margin-top: -0.5rem;
   }
-  .hero-photo-note { bottom: 0.75rem; max-width: 9rem; }
   .story-grid { padding-bottom: 1rem; }
 }
 
@@ -2146,6 +2139,11 @@ a.source-phone {
     opacity: 1 !important;
     transform: none !important;
   }
+}
+
+.footer-credit {
+  font-size: 0.8rem;
+  opacity: 0.7;
 }
 
 /* ---------- Responsive ---------- */
