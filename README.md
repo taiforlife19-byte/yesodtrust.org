@@ -17,7 +17,7 @@ A small, static educational website that helps older adults recognize modern sca
 | `js/hero.js` | Home page photo that turns gently toward the mouse |
 | `js/reveal.js` | Quick scroll-in animations on every page (skipped for visitors who turn motion off) |
 | `css/styles.css` | Colors, fonts, and layout. Brand colors are at the top. |
-| `images/` | Logo (`logo.png`), browser-tab icon (`favicon.png`), and the home page photo (`hero-hand.webp`, made with AI and labelled as such on the page; swap in a real photo any time, cut out on a transparent background) |
+| `images/` | Logo (`logo.png`), browser-tab icon (`favicon.png`), the link-preview picture shown when the site is shared (`share.jpg`, 1200×630), and the home page photo (`hero-hand.webp`, made with AI and labelled as such on the page; swap in a real photo any time, cut out on a transparent background) |
 | `images/team/` | Founder photos for the About page (square, 480×480 JPG) |
 | `fonts/` | Self-hosted Inter Tight (SIL Open Font License) |
 
