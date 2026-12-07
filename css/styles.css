@@ -1863,10 +1863,10 @@ a.source-phone {
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: center;
   gap: 2.5rem clamp(2rem, 5vw, 5rem);
-  /* leaves the top of the five habits in view below */
-  min-height: min(44rem, calc(100svh - 11rem));
-  padding-top: clamp(1.25rem, 3vh, 2.5rem);
-  padding-bottom: clamp(2.5rem, 5vh, 4rem);
+  /* the opening gets the whole screen below the header */
+  min-height: calc(100svh - 5.9rem);
+  padding-top: clamp(2rem, 5vh, 4rem);
+  padding-bottom: clamp(4rem, 10vh, 7rem);
 }
 
 /* ---- The phone ---- */
@@ -1888,7 +1888,7 @@ a.source-phone {
 
 .scene-phone {
   position: relative;
-  font-size: clamp(10px, 1.6vh, 15px);
+  font-size: clamp(10px, 1.75vh, 17px);
   width: 21em;
   min-height: 31em;
   border-radius: 3em;
@@ -2045,7 +2045,7 @@ a.source-phone {
 }
 
 .panel h1 {
-  font-size: clamp(2.3rem, 5vw, 4.8rem);
+  font-size: clamp(2.3rem, 5.4vw, 5.2rem);
   line-height: 0.98;
   letter-spacing: -0.036em;
   max-width: 14ch;
@@ -2124,6 +2124,57 @@ a.source-phone {
   font-variant-numeric: lining-nums tabular-nums;
 }
 
+/* ---- Home sections after the opening: lots of room, big headings ---- */
+.roomy {
+  padding: clamp(5rem, 16vh, 11rem) 0;
+}
+
+.roomy h2 {
+  font-size: clamp(2.3rem, 5vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -0.034em;
+  max-width: 13ch;
+}
+
+.roomy .lead,
+.roomy .split-aside p,
+.roomy .help-panel > div > p {
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  line-height: 1.5;
+  margin-top: 1.5rem;
+}
+
+.roomy .split {
+  gap: clamp(3rem, 8vw, 8rem);
+}
+
+.roomy .split-aside {
+  top: 8rem;
+}
+
+.roomy .habits li {
+  padding-bottom: 2.1rem;
+  margin-bottom: 2.1rem;
+}
+
+.roomy .habits strong {
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  margin-bottom: 0.35rem;
+}
+
+.roomy .help-panel {
+  padding: clamp(2.5rem, 6vw, 5.5rem);
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.roomy .help-panel li {
+  font-size: 1.08rem;
+}
+
+.roomy .help-panel li + li {
+  margin-top: 0.9rem;
+}
+
 /* ---- Try one yourself ---- */
 .try-grid {
   display: grid;
@@ -2149,8 +2200,8 @@ a.source-phone {
   .story-grid {
     grid-template-columns: 1fr;
     min-height: 0;
-    padding-top: 1.25rem;
-    padding-bottom: 3rem;
+    padding-top: 2rem;
+    padding-bottom: 4.5rem;
   }
   .scene-phone { font-size: clamp(9.5px, 2.7vw, 12px); }
   .panel h1 {
