@@ -1069,6 +1069,50 @@ a.btn:hover {
   overflow-wrap: anywhere;
 }
 
+/* Contact page: one group per person or team */
+.contact-group + .contact-group {
+  margin-top: 2.5rem;
+}
+
+.contact-group h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+}
+
+.contact-group .contact-list {
+  margin-bottom: 0;
+}
+
+.contact-group + .prose {
+  margin-top: 4rem;
+}
+
+/* About page: the UAE division */
+.division {
+  margin-top: clamp(4rem, 9vw, 7rem);
+}
+
+.division-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 4rem;
+}
+
+.division-grid .team {
+  margin: 0;
+}
+
+.division-text {
+  flex: 1 1 22rem;
+  max-width: var(--measure);
+}
+
+.division-text p:first-child {
+  margin-top: 0;
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
