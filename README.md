@@ -21,7 +21,7 @@ A small, static educational website that helps older adults recognize modern sca
 | `images/team/` | Founder photos for the About page (square, 480×480 JPG) |
 | `fonts/` | Self-hosted Inter Tight (SIL Open Font License) |
 
-There is no build step, framework, database, analytics, or tracking. The site is plain HTML, CSS, and JavaScript. To preview it, open `index.html` in a browser.
+There is no build step, framework, or database. Visits are counted anonymously with GoatCounter (no cookies, nothing personal); the stats are at https://yesodtrust.goatcounter.com. The counter is one `<script data-goatcounter=…>` line at the bottom of each page. The site is plain HTML, CSS, and JavaScript. To preview it, open `index.html` in a browser.
 
 ## Editing content
 
