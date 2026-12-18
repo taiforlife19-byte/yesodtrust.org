@@ -2380,3 +2380,15 @@ h1.is-typing .tc.is-cur::after {
   .hero-stack .hero-cta .pill { font-size: 1.1rem; padding: 0.85rem 1.7rem; }
   .hero-photo { margin-top: auto; width: min(88vw, 27rem); }
 }
+
+/* --- Phones: smaller hand, with clear space under the About us button --- */
+@media (max-width: 52rem) {
+  .hero-photo { width: min(68vw, 18rem); margin-top: auto; padding-top: 2.5rem; }
+}
+
+/* --- Computers: bigger headline and button in the opening only --- */
+@media (min-width: 52.01rem) {
+  #hero-heading { font-size: clamp(2.6rem, 5.6vw, 5.8rem); }
+  .hero-stack .hero-cta { padding-left: clamp(2.6rem, 5.6vw, 5.8rem); margin-top: 2.5rem; }
+  .hero-stack .hero-cta .pill { font-size: 1.15rem; padding: 0.95rem 2rem; }
+}
