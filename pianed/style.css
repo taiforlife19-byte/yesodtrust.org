@@ -1,0 +1,87 @@
+:root{color-scheme:dark;--blue:#2323a6;--deep:#17176f;--roll:#ffd23f;--red:#d92b2b;--ink:#15123f;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--blue);color:var(--white);font:17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,fieldset{margin:0}
+h1{font-size:clamp(34px,4.6vw,56px);line-height:1.02;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--roll);outline-offset:3px}
+.top,.hero,.lib>*,.add,footer,#practice>*{width:min(1240px,100% - 40px);margin-inline:auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.brand{font-weight:700;font-size:26px;letter-spacing:-.03em;text-decoration:none}
+nav{display:flex;gap:22px}nav a{padding:10px 0;text-underline-offset:5px;text-decoration-thickness:1px}
+.btn{font:inherit;font-weight:600;font-size:16px;line-height:1.2;min-height:46px;padding:12px 18px;border:2px solid var(--white);border-radius:4px;background:none;color:var(--white);cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--white);color:var(--blue)}
+.btn.main{background:var(--roll);border-color:var(--roll);color:var(--ink)}
+.btn.main:hover{background:var(--white);border-color:var(--white)}
+.btn[aria-pressed=true]{background:var(--white);color:var(--blue)}
+.mic[aria-pressed=true]::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:9px}
+
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center;padding:20px 0 64px}
+.pitch p{margin-top:20px;max-width:42ch;font-size:19px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.stage{position:relative}
+.stage canvas{display:block;width:100%;height:460px;touch-action:none;cursor:pointer;border-radius:4px 4px 10px 10px}
+.stage.big canvas{height:clamp(340px,56vh,620px)}
+.say{font-size:20px;font-weight:600;min-height:30px}
+.hero .say{margin-top:14px}
+
+.lib{background:var(--deep);padding:60px 0 72px}
+.libhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px}
+.libhead label{display:grid;gap:5px;font-size:15px;width:min(300px,100%)}
+input[type=search],select{font:inherit;font-size:16px;min-height:46px;width:100%;padding:8px 12px;border:2px solid var(--white);border-radius:4px;background:var(--deep);color:var(--white)}
+.shelf{margin-top:40px}
+.shelf h3{font-size:21px;margin-bottom:14px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:26px 22px}
+.song{position:relative}
+.song a{display:block;text-decoration:none}
+.song svg{display:block;width:100%;height:104px;background:var(--roll);border-radius:3px;transition:transform .18s}
+.song a:hover svg{transform:translateY(-4px)}
+.song strong{display:block;margin-top:10px;font-size:18px;line-height:1.2}
+.song span{display:block;font-size:15px;opacity:.86;margin-top:2px}
+.song .best{color:var(--roll);opacity:1}
+.song button{position:absolute;right:6px;top:6px;border:0;border-radius:3px;background:var(--ink);color:#fff;font:inherit;font-size:14px;padding:6px 10px;min-height:36px;cursor:pointer}
+.none{padding:30px 0}
+
+.add{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:44px;align-items:center;padding:72px 0}
+.add p{margin-top:14px;max-width:62ch}
+.drop{border:2px dashed var(--roll);border-radius:6px;padding:40px 20px;text-align:center}
+.drop.over{background:var(--deep)}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+#file:focus-visible+p{outline:3px solid var(--roll)}
+footer{padding:0 0 34px;font-size:15px;opacity:.86}footer p{max-width:80ch}
+
+.phead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;padding:2px 0 14px}
+.phead h1{font-size:clamp(26px,3vw,38px)}
+.back{flex-basis:100%;width:max-content;font-size:16px;padding:6px 0;text-underline-offset:4px}
+.bar{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end;padding-bottom:16px}
+fieldset{border:0;padding:0;display:flex}
+legend,.f{font-size:15px;padding:0}
+legend{margin-bottom:5px}
+#hands label{cursor:pointer}
+#hands input{position:absolute;opacity:0}
+#hands span{display:block;padding:9px 15px;min-height:46px;border:2px solid #fff;margin-right:-2px;font-weight:600}
+#hands input:checked+span{background:#fff;color:var(--blue)}
+#hands input:focus-visible+span{outline:3px solid var(--roll);outline-offset:2px}
+#hands label:nth-of-type(1) span{border-radius:4px 0 0 4px}#hands label:nth-of-type(3) span{border-radius:0 4px 4px 0}
+.f select{display:block;margin-top:5px;width:190px}
+.f input{display:block;margin-top:5px;height:46px;width:150px;accent-color:var(--roll)}
+.inputs{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}
+.deck{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:16px 0 6px}
+.modes{display:flex;flex-wrap:wrap;gap:10px}
+.deck .say{flex:1 1 260px}
+.ear{font-size:15px;width:190px}.ear i{display:block;height:8px;background:var(--deep);border-radius:4px;overflow:hidden;margin-top:4px}.ear i b{display:block;height:100%;width:0;background:var(--roll)}
+.tip{font-size:15px;opacity:.86;padding:8px 0 44px}
+.done{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(440px,92%);background:var(--ink);padding:26px;border-radius:6px;text-align:left}
+.done h2{font-size:32px}.done p{margin:8px 0 18px}#next{display:flex;flex-wrap:wrap;gap:10px}
+
+@media(max-width:860px){
+  .hero,.add{grid-template-columns:minmax(0,1fr);gap:26px}
+  .hero{padding:8px 0 44px}.pitch p{font-size:17px;margin-top:14px}
+  .stage canvas{height:350px}.inputs{margin-left:0}
+  .stage.big canvas{height:clamp(300px,46vh,480px)}
+}
+@media(max-width:520px){.top,.hero,.lib>*,.add,footer,#practice>*{width:calc(100% - 32px)}.f{flex:1 1 130px}.f select,.f input{width:100%}#hands{flex-basis:100%}.btn{padding:12px 14px}.modes{flex-wrap:nowrap;width:100%}.modes .btn{flex:1;padding:12px 6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

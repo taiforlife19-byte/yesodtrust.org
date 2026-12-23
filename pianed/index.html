@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pianed</title>
+<meta name="claude:search" content="Pianed is a piano practice app that listens. Pick a famous piano piece, follow the punched piano roll down to the keys, and the page waits until it hears the right note through the microphone, a MIDI keyboard or the on-screen keys. Bright blue page with yellow piano-roll paper. Also: piano trainer, learn piano songs, falling notes, Synthesia-style tutor.">
+<meta name="description" content="Learn famous piano pieces one right note at a time. Pianed listens as you play and waits for the right key.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffd23f'/%3E%3Cpath d='M8 5h5v13H8zM19 14h5v13h-5z' fill='%232323a6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home">Pianed</a>
+  <nav><a href="#songs">Songs</a><a href="#add">Add your own</a></nav>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="pitch">
+      <h1>Learn famous piano pieces, one right note at a time</h1>
+      <p>Pianed listens to your piano and waits until you play the right key. Try the start of Für Elise here, then pick a song.</p>
+      <p class="acts"><a class="btn main" href="#songs">Choose a song</a><button class="btn mic" type="button" data-mic>Turn on microphone</button></p>
+    </div>
+    <div class="stage"><canvas id="demo" aria-label="Piano keyboard with the notes of Für Elise falling towards it"></canvas><p class="say" id="demo-say" aria-live="polite">Press the lit key.</p></div>
+  </section>
+
+  <section id="songs" class="lib">
+    <div class="libhead"><h2>Songs</h2><label>Find a song <input id="find" type="search" placeholder="Title or composer" autocomplete="off"></label></div>
+    <div id="shelves"></div>
+  </section>
+
+  <section id="add" class="add">
+    <div><h2>Add a song that isn’t here</h2>
+      <p>Everything on the shelf is old enough to be free for anyone to share. Newer hits are still under copyright, so they aren’t included. If you have a song as a MIDI file (.mid), open it here and Pianed will teach it the same way. It stays in this browser.</p></div>
+    <div class="drop" id="drop"><label class="btn main" for="file">Open a MIDI file</label><input id="file" type="file" accept=".mid,.midi,audio/midi"><p id="filesay" aria-live="polite">or drop one here</p></div>
+  </section>
+  <footer><p>Piano sound: Salamander Grand Piano by Alexander Holm, CC BY 3.0. Microphone sound is checked on your device and never saved or sent.</p></footer>
+</main>
+
+<main id="practice" hidden>
+  <div class="phead"><a href="#songs" class="back">All songs</a><h1 id="title"></h1><p id="by"></p></div>
+  <div class="bar">
+    <fieldset id="hands"><legend>Hands</legend>
+      <label><input type="radio" name="hand" value="R" checked><span>Right</span></label><label><input type="radio" name="hand" value="L"><span>Left</span></label><label><input type="radio" name="hand" value="B"><span>Both</span></label></fieldset>
+    <label class="f">Part<select id="part"></select></label>
+    <label class="f">Speed <output id="speedout">70%</output><input id="speed" type="range" min="30" max="120" step="5" value="70"></label>
+    <div class="inputs"><button class="btn mic" type="button" data-mic>Turn on microphone</button><button class="btn" type="button" id="midi">Connect MIDI keyboard</button></div>
+  </div>
+  <div class="stage big"><canvas id="roll" aria-label="Piano roll and keyboard"></canvas>
+    <div id="done" class="done" hidden role="dialog" aria-labelledby="score"><h2 id="score"></h2><p id="advice"></p><div id="next"></div></div></div>
+  <div class="deck">
+    <div class="modes"><button class="btn" type="button" data-mode="hear">Hear it</button><button class="btn main" type="button" data-mode="learn">Learn it</button><button class="btn" type="button" data-mode="time">Play in time</button></div>
+    <p class="say" id="say" aria-live="polite"></p>
+    <div class="ear" id="ear" hidden><span>Hearing <b id="heard">nothing yet</b></span><i><b id="level"></b></i></div>
+  </div>
+  <p class="tip">No piano nearby? Tap the keys on screen, or use your computer keyboard: A is C, W is C#, S is D and so on. Z and X move down and up an octave.</p>
+</main>
+<script src="songs.js"></script>
+<script src="ear.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
